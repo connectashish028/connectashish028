@@ -1,59 +1,61 @@
-<div align="center">
+# Ashish Pandey
 
-# `ASHISH PANDEY`
+**Energy systems optimization engineer: battery storage, German power markets, forecasting**
 
-`ENERGY DATA ANALYST` — German power markets · BESS · ML forecasting
+Munich, Germany · [LinkedIn](https://www.linkedin.com/in/reachashish/) · [connectashish28@gmail.com](mailto:connectashish28@gmail.com)
 
-Munich, Germany &nbsp;·&nbsp; [connectashish28@gmail.com](mailto:connectashish28@gmail.com) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/reachashish/)
+I build Python software that forecasts power prices and load, and decides when a battery or a flexible site should buy, store or sell power.
 
-![Profile views](https://komarev.com/ghpvc/?username=connectashish028&label=PROFILE+VIEWS&color=1f2228&style=flat-square)
+- **Now:** Energy Systems Optimization Engineer at EnopAI in Munich. EnopAI makes optimization software for sites with solar power, batteries and EV charging.
+- **Before:** analytics for grid-scale batteries at Entrix, machine learning research at TH Ulm, and R&D at DENSO.
+- **Degree:** Master's in Energy Science, Ulm University.
 
-</div>
+## Selected projects
 
----
+### [German day-ahead forecast](https://github.com/connectashish028/german-day-ahead-forecast)
 
-### `ABOUT`
+Forecasts tomorrow's German power load and price every day, with a P10–P90 band.
 
-I work where battery hardware meets the German power market. At **Entrix**, I build production analytics for grid-scale BESS — multi-market backtesting, customer-facing dashboards, commercial enablement. Master's in Energy Science from **Ulm University**, with prior R&D at **DENSO** and ML research at **TH Ulm**.
+- The new price model has a **21 % lower average error** than "same price as the day before" (32.6 against 41.5 EUR/MWh). This is a replay of 197 days in 2026, with only the data that was public before the auction.
+- A daily job updates the data, scores the last day and fails visibly when a forecast is missing or old.
+- XGBoost · TensorFlow · FastAPI · GitHub Actions · **[Interactive chart](https://connectashish028.github.io/german-day-ahead-forecast/)**
 
-> I read battery operations as well as I read market data.
+### [Battery and industrial energy optimizer](https://github.com/connectashish028/industrial-energy-optimiser)
 
----
+Plans a 10 MW battery, or a large industrial consumer, against German power prices.
 
-### `WHAT I'M WORKING ON`
+- Battery: linear program with state-of-charge limits, for day-ahead, FCR and aFRR capacity. It compares the income from a forecast with the best possible income. The reserve prices are representative values, not live data.
+- Industrial site: mixed-integer program (MILP) that moves a flexible process to the cheapest hours.
+- Also has rolling re-optimization (MPC), a risk measure (CVaR) and a battery wear cost.
+- linopy · HiGHS · FastAPI · React/TypeScript · MLflow
 
-- **Grid-scale BESS analytics** — multi-market optimization (FCR, aFRR, EPEX DA/ID), revenue backtesting, customer-facing analytics
-- **Production data tooling** — Grafana, Preset/Superset, Streamlit on AWS (ECS, S3, Athena)
-- **ML for energy** — load and PV forecasting (seq2seq LSTM with quantile heads), CVAE-based synthetic load profiles, SOC estimation on real BMS data
+### [Redispatch in Schleswig-Holstein](https://github.com/connectashish028/redispatch-forecast)
 
----
+Shows where and when the grid operator tells power plants to change their output, and which conditions drive it.
 
-### `SELECTED WORK`
+- Covers 175 substations, with a data update every day.
+- LightGBM models for the next 1, 6 and 24 hours. SHAP values explain each day.
+- LightGBM · SHAP · Streamlit · GitHub Actions · **[Live app](https://redispatch-forecast-project.streamlit.app/)**
 
-| Project | What it does | Stack |
-|---|---|---|
-| [**German Load Forecast** ↗](https://github.com/connectashish028/german-load-forecast) | Beats Germany's official TSO day-ahead load forecast by **21.5%** (up to **+39%** on extreme days). seq2seq LSTM with P10/P50/P90 quantile heads on public SMARD + weather data; leakage-safe pipeline, daily refresh. &nbsp;[Live demo ↗](https://german-load-forecast-v1.streamlit.app/) | `TensorFlow` `Streamlit` `SMARD` `GH Actions` |
-| [**Redispatch Dashboard** ↗](https://github.com/connectashish028/redispatch-forecast) | Live dashboard over 2 years of German DSO redispatch activity across **175 Schleswig-Holstein substations**. 15-min parquet pipeline, daily map + 90-day congestion KPIs. &nbsp;[Live demo ↗](https://redispatch-forecast-project.streamlit.app/) | `Streamlit` `Plotly` `parquet` `SMARD` |
-| [**BMS SOC Estimation** ↗](https://github.com/connectashish028/BMS_SOC_Estimation) | Cycle detection and coulombic-efficiency drift correction on real BMS telemetry from a 14 kWh LFP pack, validated against BMS-reported SOC. | `Python` `InfluxDB` |
+### [Home battery fleet diagnostics](https://github.com/connectashish028/lfp-residential-fleet)
 
----
+Measures battery aging from years of field data: 10 home storage systems with LFP and NMC-family cells, from an open research dataset.
 
-### `STACK`
+- Publishes an aging result only when it passes a reliability check. LFP cells often fail it, because their voltage curve is very flat.
+- DuckDB · Parquet · Streamlit · pytest
 
-```
-LANGUAGES     Python  ·  SQL  ·  MATLAB
-ML & DATA     pandas  ·  NumPy  ·  scikit-learn  ·  TensorFlow  ·  PuLP
-CLOUD         AWS (ECS, S3, Athena)  ·  Docker  ·  InfluxDB  ·  DynamoDB
-BI & VIZ      Grafana  ·  Preset/Superset  ·  Streamlit  ·  Plotly
-DOMAIN        EPEX (DA/ID, FCR, aFRR)  ·  Redispatch  ·  BESS  ·  SOC/C-rate
-```
+**Also:** [state-of-charge estimation](https://github.com/connectashish028/BMS_SOC_Estimation) on measured data from a 14 kWh LFP battery.
 
----
+## Skills
 
-<div align="center">
+| Area | Tools and topics |
+|---|---|
+| Optimization | MILP and LP, MPC, linopy, HiGHS, PuLP |
+| Forecasting | XGBoost, LightGBM, LSTM, quantile forecasts, backtests without future data |
+| Energy | Day-ahead and intraday markets, FCR, aFRR, redispatch, battery dispatch, state of charge and aging |
+| Software and data | Python, SQL, pytest, CI/CD, Docker, FastAPI, AWS (ECS, S3, Athena), DuckDB, InfluxDB |
+| Dashboards | Grafana, Superset, Streamlit, Plotly |
 
-`GET IN TOUCH`
+## Contact
 
-[connectashish28@gmail.com](mailto:connectashish28@gmail.com) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/reachashish/)
-
-</div>
+I like to talk about battery optimization, power trading and energy forecasts. Write to me on [LinkedIn](https://www.linkedin.com/in/reachashish/) or by [email](mailto:connectashish28@gmail.com).
