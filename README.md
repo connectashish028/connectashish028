@@ -6,7 +6,8 @@ Munich, Germany · [LinkedIn](https://www.linkedin.com/in/reachashish/) · [conn
 
 I build Python software that forecasts power prices and load, and decides when a battery or a flexible site should buy, store or sell power.
 
-- **Now:** Energy Systems Optimization Engineer at EnopAI in Munich. EnopAI makes optimization software for sites with solar power, batteries and EV charging.
+- **Now:** Energy Systems Optimization Engineer at EnopAI in Munich. I work on behind-the-meter optimization: solar power, batteries and EV charging as assets in one optimization problem.
+- **Exploring:** [MiSpeL](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Aufsicht/MiSpeL/artikel.html), the German rules for storage and EV charging points in the power market, and what they mean for behind-the-meter assets.
 - **Before:** analytics for grid-scale batteries at Entrix, machine learning research at TH Ulm, and R&D at DENSO.
 - **Degree:** Master's in Energy Science, Ulm University.
 
@@ -52,7 +53,7 @@ Measures battery aging from years of field data: 10 home storage systems with LF
 |---|---|
 | Optimization | MILP and LP, MPC, linopy, HiGHS, PuLP |
 | Forecasting | XGBoost, LightGBM, LSTM, quantile forecasts, backtests without future data |
-| Energy | Day-ahead and intraday markets, FCR, aFRR, redispatch, battery dispatch, state of charge and aging |
+| Energy | Day-ahead and intraday markets, FCR, aFRR, redispatch, behind-the-meter sites, EV charging, battery dispatch, state of charge and aging |
 | Software and data | Python, SQL, pytest, CI/CD, Docker, FastAPI, AWS (ECS, S3, Athena), DuckDB, InfluxDB |
 | Dashboards | Grafana, Superset, Streamlit, Plotly |
 
